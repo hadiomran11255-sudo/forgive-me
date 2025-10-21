@@ -1,0 +1,103 @@
+/* Reset-ish */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+
+/* Background */
+.page {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  background: radial-gradient(1200px 800px at 50% 20%, #ffe2ec 0%, #ffd6e6 40%, #ffc7de 70%, #ffc0db 100%);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+/* Floating emojis */
+.float-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.emoji {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.85;
+  animation-name: floaty;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-timing-function: ease-in-out;
+}
+@keyframes floaty {
+  from { transform: translateY(0px) rotate(0deg); }
+  to   { transform: translateY(-14px) rotate(6deg); }
+}
+
+/* Card */
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(92vw, 720px);
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(255, 69, 122, 0.25);
+  padding: 36px 28px 52px;
+  text-align: center;
+  border: 2px solid #ffd1e2;
+}
+
+.title {
+  margin: 0 0 24px;
+  font-size: clamp(28px, 4vw, 42px);
+  color: #d94679; /* rosy pink */
+  text-shadow: 0 1px 0 #ffe8f1;
+}
+
+/* Buttons area */
+.buttons {
+  position: relative;          /* needed for the moving No button */
+  height: 140px;               /* gives space for the No button to wander */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Shared button styles */
+.btn {
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  padding: 12px 26px;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: transform 0.15s ease, filter 0.15s ease, opacity 0.2s ease;
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+
+/* Yes button */
+.yes {
+  background: linear-gradient(180deg, #ff6fa2, #ff4f8c);
+  color: #fff;
+}
+.yes:hover { filter: brightness(1.05); }
+
+/* No button (moving) */
+.no {
+  position: absolute;          /* allows top/left movement */
+  background: #e5e7eb;         /* neutral gray */
+  color: #374151;
+}
+.no[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Message */
+.note {
+  margin: 20px auto 0;
+  font-size: clamp(18px, 2.5vw, 22px);
+  color: #b91c5a;
+  max-width: 40ch;
+}
